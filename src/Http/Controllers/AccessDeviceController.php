@@ -123,7 +123,7 @@ class AccessDeviceController extends AdminController
                         ->clearable()
                         ->required(),
                     amis()->TreeSelectControl('facility_id', '设施主体')
-                        ->source(admin_url('extension/organization/${organization_id||0}/facility/options'))
+                        ->source(admin_url('extension/basic/organization/${organization_id||0}/facility/options'))
                         ->options($this->service->options())
                         ->value('${rel.facility.id}')
                         ->disabledOn('${!organization_id}')

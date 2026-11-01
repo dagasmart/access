@@ -507,7 +507,7 @@ class AccessUserController extends AdminController
                             ->clearable()
                             ->required(),
                         amis()->TreeSelectControl('grade_id', '年级')
-                            ->source(admin_url('extension/organization/${organization_id||0}/grade'))
+                            ->source(admin_url('extension/basic/organization/${organization_id||0}/grade'))
                             ->visibleOn('${organization_id && user_type && user_type !== "worker"}')
                             ->clearValueOnSourceChange()
                             ->clearValueOnHidden()
@@ -516,7 +516,7 @@ class AccessUserController extends AdminController
                             ->onlyLeaf()
                             ->required(),
                         amis()->SelectControl('classes_id', '班级')
-                            ->source(admin_url('extension/organization/${organization_id||0}/grade/${grade_id||0}/classes'))
+                            ->source(admin_url('extension/basic/organization/${organization_id||0}/grade/${grade_id||0}/classes'))
                             ->visibleOn('${organization_id && grade_id && user_type && user_type !== "worker"}')
                             ->clearValueOnSourceChange()
                             ->clearValueOnHidden()
@@ -544,7 +544,7 @@ class AccessUserController extends AdminController
                             ->clearable()
                             ->searchable(),
                         amis()->TreeSelectControl('department_id', '部门')
-                            ->source(admin_url('extension/worker/${organization_id||0}/department/data'))
+                            ->source(admin_url('extension/basic/worker/${organization_id||0}/department/data'))
                             ->visibleOn('${organization_id && user_type && user_type == "worker"}')
                             ->onlyChildren(false)
                             ->onlyLeaf(false)
