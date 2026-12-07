@@ -104,7 +104,6 @@ class AccessServiceProvider extends ServiceProvider
         ['name' => '筛选', 'namespace' => 'dagasmart.access',  'code' => 'extension.access.stat', 'abbr' => 'search', 'custom_order' => 5],
     ];
 
-
     /**
      * @throws Exception
      */

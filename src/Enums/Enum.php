@@ -2,8 +2,8 @@
 
 namespace DagaSmart\Access\Enums;
 
-use DagaSmart\BizAdmin\Enums\Enum as Enums;
 use DagaSmart\Basic\Enums\Enum as OrganizationEnum;
+use DagaSmart\BizAdmin\Enums\Enum as Enums;
 
 enum Enum
 {
@@ -35,10 +35,6 @@ enum Enum
 
     /**
      * 用户类型
-     *
-     * @param array $hidden
-     * @param array $disabled
-     * @return array
      */
     public static function user_type(array $hidden = [], array $disabled = []): array
     {
@@ -144,5 +140,4 @@ enum Enum
         ];
 
     }
-
 }

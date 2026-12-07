@@ -3,8 +3,8 @@
 namespace DagaSmart\Access\Models;
 
 use DagaSmart\Access\Enums\Enum;
-use DagaSmart\BizAdmin\Traits\ModuleMerIdTrait;
 use DagaSmart\Basic\Models\Organization;
+use DagaSmart\BizAdmin\Traits\ModuleMerIdTrait;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
@@ -21,6 +21,7 @@ class AccessPermission extends Model
 
     // 按需开启,模型表没有标记为空数组
     protected $activeScopeFields = ['module', 'mer_id'];
+
     protected $hidden = ['module', 'mer_id'];
 
     public $timestamps = true;

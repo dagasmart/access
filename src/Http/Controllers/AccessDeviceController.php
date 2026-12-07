@@ -3,10 +3,10 @@
 namespace DagaSmart\Access\Http\Controllers;
 
 use DagaSmart\Access\Services\AccessDeviceService;
+use DagaSmart\Basic\Enums\Enum;
 use DagaSmart\BizAdmin\Renderers\Form;
 use DagaSmart\BizAdmin\Renderers\Page;
 use DagaSmart\BizAdmin\Support\Cores\AdminPipeline;
-use DagaSmart\Basic\Enums\Enum;
 
 /**
  * 基础-设备类

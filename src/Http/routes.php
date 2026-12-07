@@ -2,8 +2,6 @@
 
 use DagaSmart\Access\Http\Controllers;
 use DagaSmart\Access\Http\Middleware;
-use DagaSmart\BizAdmin\Middleware\Authenticate;
-use DagaSmart\BizAdmin\Middleware\Permission;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 
@@ -27,7 +25,6 @@ Route::group([
         $router->put('user/import', [Controllers\AccessUserController::class, 'userImport']);
 
         $router->get('user/{id_card}/check', [Controllers\AccessUserController::class, 'AccessUserCheck']);
-
 
         $router->get('organization/{organization_id}/permission/all', [Controllers\AccessPermissionController::class, 'permissionAll']);
         $router->get('organization/{organization_id}/permission/{id}/code', [Controllers\AccessPermissionController::class, 'permissionCode']);
