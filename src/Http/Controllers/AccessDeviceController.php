@@ -3,10 +3,10 @@
 namespace DagaSmart\Access\Http\Controllers;
 
 use DagaSmart\Access\Services\AccessDeviceService;
-use DagaSmart\Basic\Enums\Enum;
 use DagaSmart\BizAdmin\Renderers\Form;
 use DagaSmart\BizAdmin\Renderers\Page;
 use DagaSmart\BizAdmin\Support\Cores\AdminPipeline;
+use DagaSmart\Basic\Enums\Enum;
 
 /**
  * 基础-设备类
@@ -123,7 +123,7 @@ class AccessDeviceController extends AdminController
                         ->clearable()
                         ->required(),
                     amis()->TreeSelectControl('facility_id', '设施主体')
-                        ->source(admin_url('extension/basic/organization/${organization_id||0}/facility/options'))
+                        ->source(admin_url('extension/organization/${organization_id||0}/facility/options'))
                         ->options($this->service->options())
                         ->value('${rel.facility.id}')
                         ->disabledOn('${!organization_id}')

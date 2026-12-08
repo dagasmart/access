@@ -2,11 +2,11 @@
 
 namespace DagaSmart\Access\Models;
 
+use DagaSmart\BizAdmin\Traits\ModuleMerIdTrait;
 use DagaSmart\Basic\Models\Organization;
 use DagaSmart\Basic\Models\OrganizationDepartmentJobWorker;
 use DagaSmart\Basic\Models\OrganizationGradeClassesStudent;
 use DagaSmart\Basic\Models\OrganizationPatriarchStudent;
-use DagaSmart\BizAdmin\Traits\ModuleMerIdTrait;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
@@ -16,7 +16,6 @@ class AccessUser extends Model
 {
     // 一行代码，自动拥有读隔离和写自动填充能力
     use ModuleMerIdTrait;
-
     // 按需开启,模型表没有标记为空数组
     protected $activeScopeFields = ['module', 'mer_id'];
 

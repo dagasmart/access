@@ -7,6 +7,7 @@ use DagaSmart\Basic\Models\OrganizationFacilityDevice;
 use DagaSmart\Basic\Services\OrganizationService;
 use Illuminate\Database\Eloquent\Builder;
 
+
 /**
  * 门禁-设备服务类
  *
@@ -15,7 +16,7 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class AccessLogService extends AdminService
 {
-    protected string $modelName = AccessLog::class;
+	protected string $modelName = AccessLog::class;
 
     public function loadRelations($query): void
     {
@@ -25,7 +26,7 @@ class AccessLogService extends AdminService
                 ->when($mer_id, function ($query) use ($mer_id) {
                     $query->where('mer_id', $mer_id);
                 });
-        })->with(['rel', 'user']);
+        })->with(['rel','user']);
     }
 
     public function sortable($query): void
@@ -40,13 +41,14 @@ class AccessLogService extends AdminService
     public function searchable($query): void
     {
         parent::searchable($query);
-        // $query->where(['device_type' => 'access']); //只查门禁设备
+        //$query->where(['device_type' => 'access']); //只查门禁设备
     }
 
     /**
      * 新增或修改后更新关联数据
-     *
-     * @param  bool  $isEdit
+     * @param $model
+     * @param bool $isEdit
+     * @return void
      */
     public function saved($model, $isEdit = false): void
     {
@@ -78,23 +80,24 @@ class AccessLogService extends AdminService
 
     /**
      * 递归选择项
+     * @return array
      */
     public function options(): array
     {
         $id = request()->id;
         $organization_id = request()->organization_id;
         $data = $this->query()->from('biz_facility as a')
-            ->join('biz_organization_facility as b', 'a.id', '=', 'b.facility_id')
+            ->join('biz_organization_facility as b','a.id','=','b.facility_id')
             ->select(['a.id as value', 'a.facility_name as label', 'a.id', 'a.parent_id'])
-            ->when($organization_id, function ($query) use ($organization_id) {
+            ->when($organization_id, function($query) use ($organization_id) {
                 $query->where('b.organization_id', $organization_id);
             })
-            ->when($id, function ($query) use ($id) {
+            ->when($id, function($query) use ($id) {
                 $query->where('b.facility_id', '<>', $id);
             })
             ->get()
             ->toArray();
-
         return array2tree($data);
     }
+
 }
